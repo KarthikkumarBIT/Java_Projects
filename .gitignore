@@ -1,0 +1,17 @@
+# Java
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
+
+# VS Code
+.vscode/
+.settings/
+bin/
+target/
+
+# OS Files
+.DS_Store
+Thumbs.db
