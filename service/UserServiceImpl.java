@@ -1,6 +1,5 @@
 package service;
 
-
 import dao.UserDAO;
 import dao.UserDAOImpl;
 import java.sql.Connection;
@@ -17,6 +16,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public void deposit(long accountNumber, double amount) throws Exception {
         if (amount <= 0) throw new IllegalArgumentException("Amount must be positive");
+        
         synchronized (getLock(accountNumber)) {
             User user = userDAO.getUser(accountNumber);
             if (user == null) throw new RuntimeException("Account not found");
@@ -24,12 +24,14 @@ public class UserServiceImpl implements UserService {
             user.setBalance(user.getBalance() + amount);
             userDAO.updateUser(user);
         }
+
     }
 
 
     @Override
     public void withdraw(long accountNumber, double amount) throws Exception {
         if (amount <= 0) throw new IllegalArgumentException("Amount must be positive");
+        
         synchronized (getLock(accountNumber)) {
             User user = userDAO.getUser(accountNumber);
             if (user == null) throw new RuntimeException("Account not found");
@@ -38,6 +40,7 @@ public class UserServiceImpl implements UserService {
             user.setBalance(user.getBalance() - amount);
             userDAO.updateUser(user);
         }
+
     }
 
     @Override
@@ -105,6 +108,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public void freezeAccount(long accountNumber) throws Exception {
         User user = userDAO.getUser(accountNumber);
+        
         if (user == null) throw new RuntimeException("Account not found");
         user.setFrozen(true);
         userDAO.updateUser(user);
@@ -113,7 +117,9 @@ public class UserServiceImpl implements UserService {
     @Override
     public void UnfreezeAccount(long accountNumber) throws Exception {
         User user = userDAO.getUser(accountNumber);
+        
         if (user == null) throw new RuntimeException("Account not found");
+        
         user.setFrozen(false);
         userDAO.updateUser(user);
     }
